@@ -1,0 +1,97 @@
+[
+  {
+    "steps": [
+      {
+        "delay": 5000,
+        "voice": "https://files.catbox.moe/szspkn.mp3",
+        "text": "Why did the man return his spider silk trousers?"
+      },
+      {
+        "text": "Because the fly kept getting stuck!",
+        "delay": 4000,
+        "voice": "https://files.catbox.moe/45qgqo.mp3"
+      },
+      {
+        "text": "",
+        "delay": 3000,
+        "voice": "https://files.catbox.moe/e778qc.mp3"
+      }
+    ]
+  },
+  {
+    "steps": [
+      {
+        "text": "Why do spiders adapt to online learning?",
+        "voice": "https://files.catbox.moe/5p2zvd.mp3",
+        "delay": 6000
+      },
+      {
+        "text": "Because they are comfortable on webs.",
+        "voice": "https://files.catbox.moe/y3l4mn.mp3",
+        "delay": 6000
+      },
+      {
+        "text": "",
+        "voice": "https://files.catbox.moe/e778qc.mp3",
+        "delay": 3000
+      }
+    ]
+  },
+  {
+    "steps": [
+      {
+        "delay": 7000,
+        "voice": "https://files.catbox.moe/oa6h58.mp3",
+        "text": "A friend of mine asked me for some spider puns"
+      },
+      {
+        "delay": 6500,
+        "text": "I told him to look it up on the web!",
+        "voice": "https://files.catbox.moe/wsi5bv.mp3"
+      },
+      {
+        "voice": "https://files.catbox.moe/e778qc.mp3",
+        "text": "",
+        "delay": 3000
+      }
+    ]
+  },
+  {
+    "steps": [
+      {
+        "delay": 6000,
+        "voice": "https://files.catbox.moe/qjclwd.mp3",
+        "text": "What do you call a spider with many eyes?"
+      },
+      {
+        "voice": "https://files.catbox.moe/12qf10.mp3",
+        "text": "A Spiiiiiiiiiiiiiiiiiiiider",
+        "delay": 4000
+      },
+      {
+        "text": "",
+        "voice": "https://files.catbox.moe/e778qc.mp3",
+        "delay": 3000
+      }
+    ]
+  },
+  {
+    "steps": [
+      {
+        "text": "I saw a skeleton carrying a suitcase...",
+        "voice": "https://files.catbox.moe/n0u13e.mp3",
+        "delay": 4000
+      },
+      {
+        "delay": 4000,
+        "voice": "https://files.catbox.moe/29u34b.mp3",
+        "text": "I think he was going on a \"bone\" voyage!"
+      },
+      {
+        "text": "",
+        "voice": "https://files.catbox.moe/e778qc.mp3",
+        "delay": 3000
+      }
+    ]
+  }
+]

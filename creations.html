@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Noob’s Tangled Web — My Creations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+<style>
+.desktop-icons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.desktop-icon img {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.3rem;
+  user-select: none;
+}
+
+.desktop-icon:hover {
+  transform: scale(1.1);
+  color: #3b7bdc;
+}
+
+.desktop-icon {
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #222;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  width: 70px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background-image: url("redspace.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #222;
+}
+
+header {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+header h1 {
+    font-family: "VT323", monospace;
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000;
+}
+
+nav a:hover,
+nav a.active {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    display: flex;
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+.card {
+    background: #fdfdfd;
+    border: 2px solid #6b8fcf;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 4px 10px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.card h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, #e6f0ff, #b5cff5);
+    border-bottom: 2px solid #6b8fcf;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.95rem;
+}
+
+.window-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.btn {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #333;
+    background: linear-gradient(#ffffff, #cccccc);
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.card-content {
+    padding: 1rem;
+}
+
+.minimized .card-content {
+    display: none;
+}
+
+.thoughts-sidebar {
+    width: 220px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.thoughts-sidebar ul {
+    list-style: none;
+}
+
+.thoughts-sidebar li {
+    margin-bottom: 0.5rem;
+}
+
+.thoughts-sidebar a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: #003399;
+}
+
+.thoughts-sidebar a:hover {
+    text-decoration: underline;
+}
+
+.thoughts-content {
+    flex: 1;
+}
+
+article {
+    background: #fdfdfd;
+    border: 2px solid #6b8fcf;
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 4px 10px rgba(0,0,0,0.25);
+}
+
+article h2 {
+    font-family: "VT323", monospace;
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.date {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+article p {
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.preview {
+    width: 100%;
+    cursor: pointer;
+    border: 2px solid #6b8fcf;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    transition: transform 0.15s ease;
+}
+
+.preview:hover {
+    transform: scale(1.05);
+}
+
+.image-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    place-items: center;
+    z-index: 2000;
+}
+
+.image-popup.show {
+    display: grid;
+}
+
+
+.image-window{
+    width:900px;
+    max-width:90vw;
+    max-height:90vh;
+}
+
+.image-window .card-content{
+    height:75vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+    cursor:zoom-in;
+}
+
+.image-window img{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+
+    object-fit:contain;
+
+    transform-origin:center center;
+    transition:transform .25s ease;
+
+    user-select:none;
+    pointer-events:auto;
+}
+
+.image-window.zoomed .card-content{
+    cursor:zoom-out;
+}
+
+.image-window.zoomed img{
+    transform:scale(2.5);
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: rgba(0,0,0,0.25);
+    z-index: 1000;
+}
+
+.popup.show {
+    display: grid;
+}
+
+.popup-window {
+    width: 320px;
+}
+
+footer {
+    text-align: center;
+    margin: 3rem 0;
+    font-size: 0.9rem;
+}
+
+footer span {
+    color: white;
+}
+
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+    }
+
+    .thoughts-sidebar {
+        width: 100%;
+    }
+}
+
+.back-arrow {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 3000;
+}
+
+.back-arrow img {
+    width: 50%;
+    height: 50%;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+
+.back-arrow img:hover {
+    transform: scale(1.15);
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<section class="card thoughts-sidebar">
+    <h2>
+        Entries
+        <span class="window-buttons">
+            <span class="btn minimize">–</span>
+            <span class="btn close">×</span>
+        </span>
+    </h2>
+
+    <div class="card-content">
+        <ul>
+            <li><a href="#2026-07-28">Been a while since I posted any new art - July 21, 2026</a></li>
+            <li><a href="#2026-03-12">Stuff I worked on for the past month - Mar 12, 2026</a></li>
+            <li><a href="#2026-01-24">Old Creations - Jan 25, 2026</a></li>
+  
+        </ul>
+    </div>
+</section>
+
+<section class="thoughts-content">
+
+    <article id="2026-07-28">
+    <h2>Been a while since I posted any new art</h2>
+    <p class="date">July 21, 2026 — 12:29 PM</p>
+    <p>
+        This is some of the stuff that I have been sketching since like... March? I just never had a proper chance to really upload any of it or had any interest in finishing them, but here they are :D
+    </p>
+    Uh the first two are some OCs I started sketching when I was bored out of my mind, the other one is just sonic so yeah! Also ignore the blue flowery...
+      </p>
+
+    <div class="gallery">
+        <img src="OC.png" alt="Drawing 1" class="preview">
+        <img src="OC2.png" alt="Drawing 2" class="preview">
+        <img src="Son.png" alt="Drawing 3" class="preview">
+    </div>
+</article>
+
+<article id="2026-03-12">
+    <h2>Stuff I worked on for the past month</h2>
+    <p class="date">March 12, 2026 — 11:37 AM</p>
+    <p>
+        I honestly wanted the next creation update to be that WEBS video I have in the plans but I never got around to it just yet. For now, enjoy the ONE piece of art I've been doodling. 
+    </p>
+    <p>
+      Additionally, I wanted to add that I did not make the Internet Explorer 9 background, a friend of mine did! Please go check him out he is very talented! Also I promise he did not want to chop my head off for no reason.
+      <p>IG: the_azul_jade (https://www.instagram.com/the_azul_jade/)</p>
+      </p>
+
+    <div class="gallery">
+        <img src="MomoOkarun.png" alt="Drawing 1" class="preview">
+        <img src="WEBSBACKGROUND.png" alt="Drawing 3" class="preview">
+    </div>
+</article>
+
+<article id="2026-01-24">
+    <h2>Old Creations</h2>
+    <p class="date">January 25, 2026 — 3:55 PM</p>
+    <p>
+        These are some older stuff I did back in 2025. During this year I had just recieved my iPad and I was testing out color theory and stuff like that, so excuse some of the scrapiness here &lt;3
+    </p>
+
+    <div class="gallery">
+        <img src="Peni.png" alt="Drawing 1" class="preview">
+        <img src="Christmas.png" alt="Drawing 2" class="preview">
+        <img src="Spidey.png" alt="Drawing 3" class="preview">
+    </div>
+</article>
+
+</section>
+
+</main>
+
+<footer>
+    <span><b>"If the world chooses to be my enemy, I will fight like I always have." — Shadow the Hedgehog</b></span>
+</footer>
+
+<div id="image-popup" class="image-popup">
+    <section class="card image-window">
+        <h2>
+            Image Viewer
+            <span class="window-buttons">
+                <span class="btn" id="img-close">×</span>
+            </span>
+        </h2>
+        <div class="card-content">
+            <img id="popup-img" src="" alt="Expanded view">
+        </div>
+    </section>
+</div>
+
+<div id="truth-popup" class="popup">
+    <section class="card popup-window">
+        <h2>
+            SYSTEM MESSAGE
+            <span class="window-buttons">
+                <span class="btn popup-close">×</span>
+            </span>
+        </h2>
+        <div class="card-content" style="text-align:center;">
+            <p style="font-weight:bold;">Do you really want to scroll down through every piece of media I have dabbled in?</p>
+            <div style="margin-top:1rem;">
+                <button class="popup-close">No... Sorry!</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<a href="Book.html" class="back-arrow" id="backButton">
+    <img src="arrow.gif" alt="Back">
+</a>
+
+<script>
+const popup = document.getElementById("truth-popup");
+
+document.querySelectorAll(".minimize").forEach(btn => {
+    btn.addEventListener("click", () => {
+        btn.closest(".card").classList.toggle("minimized");
+    });
+});
+
+document.querySelectorAll(".close").forEach(btn => {
+    btn.addEventListener("click", () => {
+        popup.classList.add("show");
+    });
+});
+
+document.querySelectorAll(".popup-close").forEach(btn => {
+    btn.addEventListener("click", () => {
+        popup.classList.remove("show");
+    });
+});
+
+const imagePopup = document.getElementById("image-popup");
+const popupImg = document.getElementById("popup-img");
+const imgClose = document.getElementById("img-close");
+const imageWindow = imagePopup.querySelector(".image-window");
+
+let zoomed = false;
+
+popupImg.addEventListener("click", () => {
+
+    zoomed = !zoomed;
+
+    imageWindow.classList.toggle("zoomed", zoomed);
+
+    if(!zoomed){
+        popupImg.style.transform = "";
+    }
+
+});
+
+imageWindow.addEventListener("mousemove", e => {
+
+    if(!zoomed) return;
+
+    const rect = imageWindow.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const moveX = (x - 0.5) * 65;
+    const moveY = (y - 0.5) * 65;
+
+    popupImg.style.transform =
+        `scale(2.5) translate(${-moveX}%, ${-moveY}%)`;
+
+});
+
+document.querySelectorAll(".preview").forEach(img => {
+    img.addEventListener("click", () => {
+        popupImg.src = img.src;
+
+
+        imagePopup.classList.add("show");
+    });
+});
+
+imgClose.addEventListener("click", () => {
+    zoomed = false;
+    imageWindow.classList.remove("zoomed");
+    popupImg.style.transform = "";
+
+    imagePopup.classList.remove("show");
+});
+
+imagePopup.addEventListener("click", e => {
+    if (e.target === imagePopup) {
+
+        zoomed = false;
+        imageWindow.classList.remove("zoomed");
+        popupImg.style.transform = "";
+
+        imagePopup.classList.remove("show");
+    }
+});
+
+const backButton = document.getElementById("backButton");
+
+backButton.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    const audio = new Audio("https://files.catbox.moe/bva40g.webm");
+    audio.volume = 1.0;
+    audio.play();
+
+    setTimeout(() => {
+        window.location.href = "Book.html";
+    }, 2000);
+});
+</script>
+
+</body>
+</html>

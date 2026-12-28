@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thoughts</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background-image:url("redspace.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    overflow:hidden;
+
+    font-family:Georgia, serif;
+
+}
+
+/* Book Container */
+
+#bookContainer{
+
+    position:relative;
+
+    width:800px;
+
+}
+
+/* Book */
+
+#book{
+
+    width:100%;
+
+    display:block;
+
+    cursor:pointer;
+
+    user-select:none;
+
+}
+
+/* Menu Overlay */
+
+#bookMenu{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    display:none;
+
+}
+
+/* Buttons */
+
+.menuButton{
+
+    position:absolute;
+
+    width:30%;
+
+    cursor:pointer;
+
+    transition:0.2s;
+
+}
+
+.menuButton:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* Journal Button - Left Page */
+
+#journalBtn{
+
+    left:55%;
+    top:50%;
+
+    transform:translateY(-50%);
+
+}
+
+/* Art Button - Right Page */
+
+#creationBtn{
+
+    right:55%;
+    top:50%;
+
+    transform:translateY(-50%);
+
+}
+
+.back-arrow {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 3000;
+}
+
+.back-arrow img {
+    width: 50%;
+    height: 50%;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+
+.back-arrow img:hover {
+    transform: scale(1.15);
+}
+
+
+</style>
+
+</head>
+<body>
+
+<div id="bookContainer">
+
+    <!-- Closed/Open Book -->
+    <img id="book" src="book.gif" alt="Book">
+
+    <!-- Buttons Inside Book -->
+    <div id="bookMenu">
+
+        <img
+            id="journalBtn"
+            class="menuButton"
+            src="journal3.gif"
+            alt="Journal">
+
+        <img
+            id="creationBtn"
+            class="menuButton"
+            src="art2.gif"
+            alt="Creations">
+
+    </div>
+
+</div>
+
+<a href="NoobHome.html" class="back-arrow" id="backButton">
+    <img src="home.gif" alt="Back">
+</a>
+
+<script>
+
+const book = document.getElementById("book");
+const menu = document.getElementById("bookMenu");
+
+const journalBtn = document.getElementById("journalBtn");
+const creationBtn = document.getElementById("creationBtn");
+
+const backButton = document.getElementById("backButton");
+
+let opened = false;
+
+book.addEventListener("click", function(){
+
+    if(opened) return;
+
+    opened = true;
+
+    // Swap to the opened book GIF
+    book.src = "openbook3.gif";
+
+    // Wait for the opening animation
+    setTimeout(function(){
+
+        menu.style.display = "block";
+
+    }, 1000);
+
+});
+
+
+journalBtn.addEventListener("click", function(e){
+
+    e.stopPropagation();
+
+    window.location.href = "thoughts.html";
+
+});
+
+
+creationBtn.addEventListener("click", function(e){
+
+    e.stopPropagation();
+
+    window.location.href = "creations.html";
+
+});
+
+
+// Back button sound + delay
+backButton.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    const audio = new Audio("https://files.catbox.moe/bva40g.webm");
+    audio.volume = 1.0;
+    audio.play();
+
+    setTimeout(() => {
+        window.location.href = "NoobHome.html";
+    }, 2000);
+
+});
+
+</script>
+
+</body>
+</html>

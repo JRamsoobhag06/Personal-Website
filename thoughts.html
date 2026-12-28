@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Noob’s Tangled Web — Thoughts I Have</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+<style>
+
+.desktop-icons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.desktop-icon img {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.3rem;
+  user-select: none;
+}
+
+.desktop-icon:hover {
+  transform: scale(1.1);
+  color: #3b7bdc;
+}
+
+.desktop-icon {
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #222;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  width: 70px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background-image: url("redspace.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #222;
+}
+
+
+
+header {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+header h1 {
+    font-family: "VT323", monospace;
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000;
+}
+
+nav a:hover,
+nav a.active {
+    text-decoration: underline;
+}
+
+
+
+main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    display: flex;
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+
+
+.card {
+    background: #fdfdfd;
+    border: 2px solid #6b8fcf;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 4px 10px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.card h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, #e6f0ff, #b5cff5);
+    border-bottom: 2px solid #6b8fcf;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.95rem;
+}
+
+.window-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.btn {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #333;
+    background: linear-gradient(#ffffff, #cccccc);
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.card-content {
+    padding: 1rem;
+}
+
+.minimized .card-content {
+    display: none;
+}
+
+
+.thoughts-sidebar {
+    width: 220px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.thoughts-sidebar ul {
+    list-style: none;
+}
+
+.thoughts-sidebar li {
+    margin-bottom: 0.5rem;
+}
+
+.thoughts-sidebar a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: #003399;
+}
+
+.thoughts-sidebar a:hover {
+    text-decoration: underline;
+}
+
+
+
+.thoughts-content {
+    flex: 1;
+}
+
+article {
+    background: #fdfdfd;
+    border: 2px solid #6b8fcf;
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 4px 10px rgba(0,0,0,0.25);
+}
+
+article h2 {
+    font-family: "VT323", monospace;
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.date {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+article p {
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.preview {
+    width: 100%;
+    cursor: pointer;
+    border: 2px solid #6b8fcf;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    transition: transform 0.15s ease;
+}
+
+.preview:hover {
+    transform: scale(1.05);
+}
+
+.image-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:none;
+    place-items:center;
+    z-index:2000;
+}
+
+.image-popup.show{
+    display:grid;
+}
+
+.image-window{
+    width:900px;
+    max-width:90vw;
+    max-height:90vh;
+}
+
+.image-window .card-content{
+    height:75vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+    cursor:zoom-in;
+}
+
+.image-window img{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    transform-origin:center center;
+    transition:transform .25s ease;
+    user-select:none;
+    pointer-events:none;
+}
+
+.image-window.zoomed .card-content{
+    cursor:zoom-out;
+}
+
+.image-window.zoomed img{
+    transform:scale(2.5);
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: rgba(0,0,0,0.25);
+    z-index: 1000;
+}
+
+.popup.show {
+    display: grid;
+}
+
+.popup-window {
+    width: 320px;
+}
+
+.popup button {
+    padding: 0.4rem 1.2rem;
+    border: 1px solid #333;
+    background: linear-gradient(#ffffff, #cccccc);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+footer {
+    text-align: center;
+    margin: 3rem 0;
+    font-size: 0.9rem;
+}
+
+footer span {
+    color: white;
+}
+
+
+
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+    }
+
+    .thoughts-sidebar {
+        width: 100%;
+    }
+}
+
+.back-arrow {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 3000;
+}
+
+.back-arrow img {
+    width: 50%;
+    height: 50%;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+
+.back-arrow img:hover {
+    transform: scale(1.15);
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<section class="card thoughts-sidebar">
+    <h2>
+        Entries
+        <span class="window-buttons">
+            <span class="btn minimize">–</span>
+            <span class="btn close">×</span>
+        </span>
+    </h2>
+
+    <div class="card-content">
+        <ul>
+            <li><a href="#2026-07-21">How's life been? - July 21, 2026</a></li>
+            <li><a href="#2026-06-21">I crashed the car into my wall - June 21, 2026</a></li>
+            <li><a href="#2026-05-30">Quick lil update :J - May 30, 2026</a></li>
+            <li><a href="#2026-05-16">IM FREE! (For a bit) - May 16, 2026</a></li>
+            <li><a href="#2026-03-24">Laptop exploded - Mar 24, 2026</a></li>
+            <li><a href="#2026-03-12">Been a while lol - Mar 12, 2026</a></li>
+            <li><a href="#2026-02-12">Update - Feb 12, 2026</a></li>
+        	  <li><a href="#2026-02-06">Sick D: - Feb 6, 2026</a></li>
+	          <li><a href="#2026-01-30">Cat Cafe!!! - Jan 30, 2026</a></li>
+            <li><a href="#2026-01-27">My "Job" - Jan 27, 2026</a></li>
+            <li><a href="#2026-01-26">Second Week - Jan 26, 2026</a></li>
+            <li><a href="#2026-01-25">Post-Coffee Clarity - Jan 25, 2026</a></li>
+        </ul>
+    </div>
+</section>
+
+<section class="thoughts-content">
+
+    <article id="2026-07-21">
+        <h2>How's life been?</h2>
+        <p class="date">July 21, 2026 — 12:52 PM</p>
+
+        <p>
+            Hey everyone, it's been another month of me not posting on the thoughts channel, so just thought I'd drop by and add some new lore drops about my life. I finished summer classes and hopefully I studied hard enough to get a good grade, I patched up that wall that I almost busted down last month finally (Still gotta paint it) and I decided to finally update the website!
+
+        </p>
+        <p>
+            Being 20 so far has changed my mindset a lot since I feel like an actual adult now with responsibilities to do and what not. Those who don't know I currently work in a bakery business with my mom and ever since last month I've been taking on more of the workload off my mom's back. I mean she still decorates the cakes but I make the frosting, bake the cakes, handle admin work. Hey, at least I get paid good for it!
+            However, I'm scared. I don't wanna take over her business but the way she's been pushing me into this is a little bit much? Yeah a little too much!
+        </p>
+        <p>So I decided to take a summer job outside of this business to kinda get away from her, the pay is just as good (probably even better) and all I really have to do is check stock and staple papers exam booklets for my university. Like I said not much to do, but it does get me out the house of this really boring ass summer.
+        </p>
+        <p>
+            Besides all of that, I finally started getting some games on steam instead of uh... "searching the seven seas" one might say! Recently I got Sonic Adventure 2, which I played too many times to count, but I really wanted to play for the Chao garden! It's fun growing my chao and I have about 8 or 9 of them? Which I've been trying to take care of daily. I'll show some of the pictures I have of them below!
+        </p>
+        <p>But that's really it, even though this summer has been borderline boring, it's still been packed. I got to see some of my friends who I barely interact with during the classes and even snuck one of them onto campus a couple of times. But yeah! It's been alright... Anywho folks, remember to always STAY STICKY!
+
+        </p>
+
+         <div class="gallery">
+        <img src="Chao1.png" alt="Drawing 1" class="preview">
+        <img src="Chao2.png" alt="Drawing 2" class="preview">
+        <img src="Chao3.png" alt="Drawing 3" class="preview">
+        <img src="Chao4.png" alt="Drawing 4" class="preview">
+    </div>
+
+    </article>
+
+<article id="2026-06-21">
+  <h2>I crashed the car into my wall</h2>
+  <p class="date">June 21, 2026 — 1:10 AM</p>
+  
+  <p>
+  So! Wacky title I know :D! So I went driving for a bit since I was super rusty and I needed to get some done because I'm most likely going to have to drop myself to college soon enough. Drive itself mostly went fine (almost drove into a drain but hey I didn't and thats what matters!) WHAT WASNT FINE THO... WAS THE FACT I CRASHED INTO MY HOUSE WALL REVERSE PARKING. Which is so weird because I'm normally super good at reverse parking but for some reason my dumbass forgot which one was the GAS AND THE BRAKE and uhhhh hehe :3
+  </p>
+  <p>
+  Somehow the car isnt the worst it's been, sure the bumper paint shattered off a bit and it might be popping out a little bit (so little its kinda hard to notice) THE BIGGER PROBLEM IS THE CRACKS IN THE WALL. Yeah SOMEHOW, the car was mostly fine but the WALL LITTERALLY IS CRACKED TF AND KINDA POPPED OFF FROM THE OTHER WALLS. It's not horrible but im pretty sure if we dont get it fixed it's gonna fall down eventually. (Im lying to myself its horrendous, it's so bad that there's CRACKS ON THE OTHERSIDE OF THE WALL- LIKE INSIDE THE HOUSE). My uh... my uh parents weren't too swell with it ofc but they also said it was a learning curve or something, genuinely I'm just a little shook on crashing the car into the wall. D:
+  </p>
+  <p>
+  Anywho besides that this week went pretty well, or I guess month? First of DELTARUNE IN 3 DAYS YEAH!!!!!!!!!!!! So since I never really finished it as soon as I heard it got announced I decided to playthrough the entire thing again, took me a week to consume all the content (All shadow crystals, shadow mantle, weird route, pacifist route savefiles yap yap yap), but i'm pretty excited for it to drop soon.
+  </p>
+  <p>
+  As for the WEBS video, I'm still in the process of making it, I'm hoping to drop it by the end of the month or on my birthday (maybe after because I'm drowning in a group project rn.) But I made a plushie of him and you'll see him in the video ofc... but maybe I'll post him up on the creations section first! (My friend said he genuinely looks creepy which I mean, designing him with a stitched eye and a button for a next eye probably doesnt seem "inviting" but hey he's cool!)
+  </p>
+  <p>
+  Genuinely crazy ass week though, just know the whole car crash thing happened like 2 days ago now I guess? I just havent really told anyone because of how shook I was from the whole experience! Tbh I'm just glad it wasn't someone else's car OR someone else's house D:
+  </p>
+  <p>
+  Anywho that's all from me folks! Remember to STAY STICKY!
+  </p>
+</article>
+
+<article id="2026-05-30">
+    <h2>Quick lil update :J</h2>
+    <p class="date">May 30, 2026 — 10:42 AM</p>
+<p>
+Hey everyone! So it's been a week since I last updated the website and I finally dropped that WEBS update. In my mind I thought I had added a new section to thoughts but clearly not (Whoops!)
+</p>
+<p>
+So I just came to update that those classes started and now I have to study on that but since its one subject its very easy to be flexible with it. As you can see WEBS has also been updated and he moves around the screen and has a couple more jokes. I plan to add more jokes and since I was able to set up the firebase API it's easy to edit it and add it into the website. Only problem is that I would need to set up a virtual machine to set up FL Studio so I can make his voicelines for his jokes, but a slight setback that I can easily fix!
+</p>
+<p>
+Anywho that's all from me rn, remember folks STAY STICKY! (Also I'm working on a WEBS video to show the timeline of his creation :J )
+</p>
+
+</article>
+
+<article id="2026-05-16">
+    <h2>IM FREE! (For a bit)</h2>
+    <p class="date">May 16, 2026 — 6:57 AM</p>
+    <p>
+So I can do my usual, "Oh! It's been a while!" but I'm pretty sure y'all get the point. It's been nearly 2 MONTHS since I last even interacted with the site D:
+</p>
+<p>
+My exams are FINALLY FINISHED, well they have been finished since the 6th but I lowkey just put off everything since I was so focused on exams and coursework that I just had no time to change or update anything on the site. The WEBS update is still coming but I'm still trying to figure out how to use firebase to make my own API, that way I can store all of his jokes and voicelines there for easy access. Sadly, I'm doing a summer course just so I can get some boring subjects out of the way and it'll probably last from 2-3 months? Best part is though that it's just one course so it shouldnt eat up too much of my time (I think!)
+</p>
+<p>
+To past the time tho... I added a little secret to the home page! You can say that maybe you feel a little connected when being on the internet or wired even. Go click around the blinkies on the main page and see what you can find :)
+</p>
+<p>
+That being said, besides just rotting in my room mostly, I've been playing Twilight Princess on that new PC Port (Dusk) that came out and I sadly 100%'d it and rn I feel a hole in my heart because of how much fun I had with it. The power of decompilation and dedicated fans are truly something :D
+</p>
+<p>
+Anywho that's all from me rn, remember folks STAY STICKY!
+</p>
+
+</article>
+
+<article id="2026-03-24">
+    <h2>Laptop exploded</h2>
+    <p class="date">March 24, 2026 — 11:46 PM</p>
+    <p>
+    This entire week and last week has been insane, a couple days after uploading the new updates to the site my laptop decided to stop working... WELL... not exactly
+</p>
+    <p> See I was struggling in uni (as I usually do) and my phone, laptop and tablet were all dead. By some unfortunate luck, all the chargers EVERYWHERE were occupied, so when I FINALLY found a charger I was so happy! Now here's the thing, that outlet was stuck to the side of a bench covered by a panel and I may have had to pry it open. All warning signs I know, but ever since that incident my laptop has not charged properly. Now the worst part was that I had a lab exam the day after for my Web Programming class and my laptop just decided to give out on me. Luckily I was able to talk to my lecturer and they let me do the exam on one of the lab computers! I did good on the exam if you're wondering, website looked passible and thats what matters at the end of the day. 
+    </p>
+<p>
+Anywho, so after my lab exam I was talking to one of my friends outside the room and they mentioned a repair shop near me that does diognostic checks and sources the repair parts. So later in the day I end up going to let them check my laptop and understandably they took it in for the time being. But now I was left without a laptop and I'm a COMP SCI STUDENT OF ALL THINGS!!! However, during that time the prospect of installing linux intrigued me. Mostly, Arch Linux, because I have heard how difficult it is to install but how customizable it was as well.
+</p>
+
+<p>
+So, I decided to take my old laptop from since high school, which was missing the "W" key, and decided to try to install linux. Now I thought this would be a cake walk, just follow the instructions maybe go on reddit and bam I got Arch Linux... BUT NO! First I had to find a flashdrive, easy enough and I got one from my old Wii which I dont even play anymore. Now here's the funny part. The "W" key wasn't the only thing missing from the laptop... THE DISK DRIVE WAS DESTROYED TOO! So I accidentally ended up deleting windows and leaving the laptop in a bootable state where it waits for any Operating System to interact with it. Truly a poor fate to it.
+</p>
+
+<p>
+This now brings us to Friday, I had decided to take another go at installing linux with my 2nd laptop from highschool, the disk drive worked and all the keys were there right! WRONG! The disk drive did work correctly but some of the keys were not responding + the hardware part of the laptop was breaking a part. However this was a slight setback, I have a monitor and mouse all I needed was the system itself from the laptop. However I didn't have a keyboard at the time, so I had to ask a friend to give me one he had lent me around 2 years ago when I was still using this old laptop here. 
+</p>
+
+<p>
+Now finally, it's MONDAY! My friend gives me his keyboard and I FINALLY get a callback from the repair shop about my laptop. They said it was something about the battery pins not being responsive and 2/3 of them had already burnt out, with the third one soon to go. The guy said that they can replace it if they find the part but if not then that's ggs. However this did not bother me, because I had a keyboard and a dream and I FINALLY INSTALLED ARCH LINUX!! So far the experience has been wonderful and I DO NOT MISS those Windows fluff that took up 1/8 of my storage and ram
+</p>
+
+<p>
+Well that's all folks just thought I'd drop an update on my situation because man, not being able to do any proper work for a week sucked so bad. Anywho, remember folks STAY STICKY!
+</p>
+
+</article>
+
+<article id="2026-03-12">
+    <h2>Been a while lol</h2>
+    <p class="date">March 12, 2026 — 11:35 AM</p>
+    <p>
+       Hey everyone! It's been a while since my last update lol. A lot's happened since then that I probably won't get to since its mostly my personal life, but I've been doing... alright!
+</p>
+    <p> I wanted to get this update out for a while now but with the sickness happening and then juggling assignments and now midterms, it was kinda difficult lol. But the update is (MOSTLY) here! I still need to work on WEBS but I'm probably going to have to go on another hiatus because again midterms and then finals are around the corner too. But when I'm back WEBS will basically get an entire rehaul and let him feel more "alive."
+<p>
+Anywho! I appreciate you all for always stopping by and checking up on the website, and I hope y'all have a great day, night or whatever time it is for you lol! Remember folks, stay STICKY!
+</p>
+
+</article>
+
+<article id="2026-02-12">
+    <h2>Update</h2>
+    <p class="date">February 12, 2026 — 3:45 PM</p>
+    <p>
+       Sorry that it's been a bit- I'm still sick and its slowly going away but its still a lot to deal with. That and university has taken a bigger toll on me with me having to juggle studying and assignments more having to push other things out of the way that I would like to do for fun. I honestly do not know when I will have the time to update that IE window I made to make the slide-show but hopefully sometime during the weekend I can finish making the art for it so it's just to put it together. I hope you all are well and I also wanna thank yall for stopping by always to check on the site :3
+
+</p>
+<p>
+Remember folks stay sticky!
+</p>
+
+</article>
+
+<article id="2026-02-06">
+    <h2>Sick D:</h2>
+    <p class="date">February 6, 2026 — 7:08 AM</p>
+    <p>
+        It's been a while since I've worked on the website, with me juggling university and all. I'm doing my best to keep on top of my work but some of the subjects im falling behind... But in the midst of all that, I ended up getting SICK D:
+</p>
+<p>
+I do have things planned for the website, like the content inside of the internet explorer window (I hope y'all liked the switch from the old blocky windows I had opened before). I plan to make it into like a sort of short slideshow about me and have some of my doddles on it!!!
+</p>
+<p>
+Anywho that's all from me, remember to stay sticky folks and have a great day, evening or night where ever you may be reading this from...!
+</p>
+
+</article>
+
+<article id="2026-01-30">
+   <h2>"Cate Cafe!!!"</h2>
+   <p class="date">January 30, 2026 - 6:11 PM</p>
+   <p>
+	Ik it's been a while since I last posted, literally just 3 days, but I have some plans for the website that I want any visitors to see first before I spill the beans on what they are >:3
+   </p>
+   <p>
+	But anywho, I WENT TO A CAT CAFE TODAY!!! It was really fun and I went with a friend of mine! Met Jerry and some other kittens today! I specifically mention Jerry because he was such a mood today. He came up to us and started purring so ofc I had to play with him a bit. He was so grumpy but friendly and loved the belly rubs we gave him <3. Here's some pics from today (Yes I kinda shredded or tried--, I'm tryna learn guitar lowkey.)
+
+ <div class="gallery">
+        <img src="IShred.png" alt="Drawing 1" class="preview">
+        <img src="GrumpyJerry.png" alt="Drawing 2" class="preview">
+        <img src="JerryDominance.png" alt="Drawing 3" class="preview">
+    </div>
+
+</article>
+
+
+<article id="2026-01-27">
+    <h2>My "Job"</h2>
+    <p class="date">January 27, 2026 — 11:14 PM</p>
+    <p>
+        Came late to class today and was honestly out of it. Basically I have a small job working for my Mom in our family business (I wont go into detail cuz thats my info to keep lolz). But its kinda annoying having to help her with the work. I have to work during any study breaks I take because I genuinely need the money, but it takes a toll on me and leaves me exhausted. It gets worse when it's the holidays too, I basically dont have any sort of holiday break because it's all just work, work and more work.
+   </p>
+   <p>
+Going to University is honestly an escape for me because I get to leave that dreaded house where I feel overworked and exhausted but... tbh, it always felt like that. Going out with friends, collegues or even by myself puts me in a mind space where I dont have to worry about the stress. Even if for a little bit. Anywho I'm getting sleepy and idk if i made any spelling mistakes up to this point ive just been pointlessly typing away into this textfile you cant even see!
+</p>
+
+<p>
+That being said, stay STICKY folks and have a good night <3
+</p>
+
+</article>
+
+<article id="2026-01-26">
+    <h2>Second Week</h2>
+    <p class="date">January 26, 2026 — 9:50 PM</p>
+    <p>
+        Second Week of this semester started, I already feel overwhelmed. I picked up a pack of flashcards before meeting a friend and as I'm writing this I'm lowkey feeling a little sleepy already. Sadly, I dont have any coffee on me to keep me going but at least I have good tunes by my side to keep my hope up!
+    </p>
+
+    <p>
+	To be fair, making this website has really helped me in some of my studies. One of my courses, which is a web programming class, is well WEB PROGRAMMING!!! So making this site really helped me understand the concepts a lot easier and it gave birth to my finest creation... WEBS! If you somehow haven't yet, please go check out WEBS on the Home page, he's a nice lil arachnid trust!
+   </p>
+   <p>
+	Ok it's time for me to get back to the work now. Remember folks Stay Sticky!
+   </p>
+
+</article>
+
+<article id="2026-01-25">
+    <h2>Post-Coffee Clarity</h2>
+    <p class="date">January 25, 2026 — 9:56 AM</p>
+    <p>
+        University has already taken a toll on me, it's honestly hard trying to juggle my personal life along with the work that is asked of me. Even though I am keeping up well with my notes it's a constant struggle and sometimes I just want a break from it all.
+    </p>
+    <p>
+        Due to this my coffee addiction has gotten pretty strong now, but then again, this happens every semester! God I love Coffee <3
+    </p>
+    <p>
+        Well the good thing was that making this website helped me take my mind off it for a bit and I think it'll be good for my mental health to keep writing my thoughts in a safe space such as this one. Anywho have a good day ya'll and remember to stay sticky!
+    </p>
+
+</article>
+
+</section>
+
+</main>
+
+<footer>
+    <span><b>"If the world chooses to be my enemy, I will fight like I always have." — Shadow the Hedgehog</b></span>
+</footer>
+
+<div id="image-popup" class="image-popup">
+    <section class="card image-window">
+        <h2>
+            Image Viewer
+            <span class="window-buttons">
+                <span class="btn" id="img-close">×</span>
+            </span>
+        </h2>
+
+        <div class="card-content">
+            <img id="popup-img" src="" alt="Expanded view">
+        </div>
+    </section>
+</div>
+
+<div id="truth-popup" class="popup">
+    <section class="card popup-window">
+        <h2>
+            SYSTEM MESSAGE
+            <span class="window-buttons">
+                <span class="btn popup-close">×</span>
+            </span>
+        </h2>
+        <div class="card-content" style="text-align:center;">
+            <p style="font-weight:bold;">Do you really want to scroll down through every thought?</p>
+            <div style="margin-top:1rem;">
+                <button class="popup-close">No... Sorry!</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<a href="Book.html" class="back-arrow" id="backButton">
+    <img src="arrow.gif" alt="Back">
+</a>
+
+<script>
+const popup = document.getElementById("truth-popup");
+
+document.querySelectorAll(".minimize").forEach(btn => {
+    btn.addEventListener("click", () => {
+        btn.closest(".card").classList.toggle("minimized");
+    });
+});
+
+document.querySelectorAll(".close").forEach(btn => {
+    btn.addEventListener("click", () => {
+        popup.classList.add("show");
+    });
+});
+
+document.querySelectorAll(".popup-close").forEach(btn => {
+    btn.addEventListener("click", () => {
+        popup.classList.remove("show");
+    });
+});
+const imagePopup = document.getElementById("image-popup");
+const popupImg = document.getElementById("popup-img");
+const imgClose = document.getElementById("img-close");
+const imageWindow = imagePopup.querySelector(".image-window");
+
+let zoomed = false;
+
+popupImg.addEventListener("click", () => {
+
+    zoomed = !zoomed;
+
+    imageWindow.classList.toggle("zoomed", zoomed);
+
+    if (!zoomed) {
+        popupImg.style.transform = "";
+    }
+
+});
+
+imageWindow.addEventListener("mousemove", e => {
+
+    if (!zoomed) return;
+
+    const rect = imageWindow.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const moveX = (x - 0.5) * 40;
+    const moveY = (y - 0.5) * 40;
+
+    popupImg.style.transform =
+        `scale(2) translate(${-moveX}%, ${-moveY}%)`;
+
+});
+
+document.querySelectorAll(".preview").forEach(img => {
+
+    img.addEventListener("click", () => {
+
+        zoomed = false;
+        popupImg.style.transform = "";
+        imageWindow.classList.remove("zoomed");
+
+        popupImg.src = img.src;
+
+        imagePopup.classList.add("show");
+
+    });
+
+});
+
+imgClose.addEventListener("click", () => {
+
+    zoomed = false;
+    popupImg.style.transform = "";
+    imageWindow.classList.remove("zoomed");
+
+    imagePopup.classList.remove("show");
+
+});
+
+imagePopup.addEventListener("click", e => {
+
+    if (e.target === imagePopup) {
+
+        zoomed = false;
+        popupImg.style.transform = "";
+        imageWindow.classList.remove("zoomed");
+
+        imagePopup.classList.remove("show");
+
+    }
+
+});
+
+const backButton = document.getElementById("backButton");
+
+backButton.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    const audio = new Audio("https://files.catbox.moe/bva40g.webm");
+    audio.volume = 1.0;
+    audio.play();
+
+    setTimeout(() => {
+        window.location.href = "Book.html";
+    }, 2000);
+});
+
+
+</script>
+
+</body>
+</html>

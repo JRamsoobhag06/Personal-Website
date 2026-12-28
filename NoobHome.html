@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Noob’s Tangled Web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"/>
+
+<style>
+.desktop-icons {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin-left: -1rem;
+}
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #222;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  width: 70px;
+}
+.desktop-icon img {
+  width: 100%;
+  height: 100%;
+  margin-bottom: 0.3rem;
+  user-select: none;
+}
+.desktop-icon:hover { transform: scale(1.1); color: white; }
+.blinky { position: fixed; top: 20%; display: flex; flex-direction: column; gap: 15px; z-index: 500; pointer-events: none; }
+.left-blinky { left: 10px; }
+.right-blinky { right: 10px; }
+.blinky img { width: 200px; height: 40px; user-select: none; pointer-events: none; }
+.wii-link { pointer-events: auto; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background-image: url("JollyAero.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #222;
+  padding-bottom: 60px;
+}
+
+main {
+  max-width: none;         
+  margin: 2rem 0;          
+  padding-left: 20px;       
+  padding-right: 1rem;
+}
+
+.left-column { display: flex; flex-direction: column; gap: 1.5rem; width: 300px; }
+.right { display: flex; flex-direction: column; gap: 2rem; flex: 1; }
+
+.card {
+  background: #fdfdfd;
+  border: 2px solid #6b8fcf;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 10px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+.card h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, #e6f0ff, #b5cff5);
+  border-bottom: 2px solid #6b8fcf;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.95rem;
+}
+
+.card > h2 {
+  cursor: grab;
+  user-select: none;
+}
+
+.card > h2:active {
+  cursor: grabbing;
+}
+
+.window-buttons { display: flex; gap: 6px; }
+
+.btn {
+  width: 14px; height: 14px; border: 1px solid #333;
+  background: linear-gradient(#fff, #ccc);
+  font-size: 10px; line-height: 12px; text-align: center; cursor: pointer;
+}
+.card-content { padding: 1.5rem; }
+.card img { max-width: 100%; margin-bottom: 1rem; }
+.card.minimized{
+    overflow:hidden;
+}
+
+.card.minimized .card-content{
+    display:none;
+}
+
+.card.minimized{
+    height:42px !important;
+}
+.hidden { display: none !important; }
+
+
+.popup { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0,0,0,0.25); z-index: 11000; }
+.popup.show { display: grid; }
+.popup-window { width: 320px; }
+.virus-popup .card { background: linear-gradient(45deg,red,orange,yellow,green,blue,indigo,violet); border: 3px solid #000; color: #fff; font-weight: bold; box-shadow: 0 0 15px #fff; }
+.virus-popup .card h2 { background: rgba(0,0,0,0.6); border-bottom: 2px solid #000; color: #fff; font-weight: bold; }
+.virus-popup .btn { background: linear-gradient(#333,#111); border: 1px solid #fff; color: #fff; font-weight: bold; }
+
+
+.webs-img { width: 100px; position: absolute; top: -10px; left: 10px; pointer-events: none; }
+.webs-buttons { margin-top: 1rem; display: flex; gap: 0.5rem; }
+.webs-buttons button { padding: 0.3rem 0.6rem; font-family: inherit; cursor: pointer; }
+
+.vista-taskbar { 
+    position: fixed; 
+    bottom: 0; 
+    left: 0; 
+    height: 48px; 
+    width: 100%; 
+    background: rgba(0, 0, 0, 0.6); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex; 
+    align-items: center; 
+    padding: 0 10px; 
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 -2px 12px rgba(0,0,0,0.6); 
+    z-index: 9999; 
+}
+.vista-start img { height: 40px; cursor: pointer; transition: transform 0.15s ease; }
+.vista-start img:hover { transform: scale(1.05); }
+.vista-tasks { display: flex; gap: 30px; margin-left: 30px; }
+.task img { width: 40px; height: 40px; image-rendering: pixelated; }
+.task:hover { background: linear-gradient(#fff,#cfe2ff); }
+.task.active { box-shadow: inset 0 0 6px rgba(0,0,0,0.4); }
+.vista-clock { margin-left: auto; color: white; font-size: 0.85rem; padding-right: 10px; }
+
+
+.ie9-window{
+position:fixed;
+top:50px;
+left:50%;
+transform:translateX(-50%);
+width:900px;
+height:600px;
+background:white;
+border:1px solid #6a8fcf;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+display:flex;
+flex-direction:column;
+z-index:9000;
+}
+
+.ie9-header {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  background: linear-gradient(to bottom,#dce9f9 0%,#b7d1f2 45%,#9dbfe8 100%);
+  border-bottom: 1px solid #7aa1d2;
+  cursor: grab;
+  user-select: none;
+  height: 42px;
+}
+
+.ie9-header:active { cursor: grabbing; }
+
+.nav-buttons { display: flex; gap: 4px; }
+.nav-buttons button { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(#fff,#cfe1f7); border: 1px solid #7aa1d2; color: #1e4f8f; font-weight: bold; cursor: pointer; }
+
+.address-bar { flex-grow: 1; margin: 0 10px; }
+.address-bar input { width: 60%; height: 24px; border-radius: 2px; border: 1px solid #8aa9d6; box-shadow: inset 0 1px 2px rgba(0,0,0,0.15); padding: 0 8px; font-size: 13px; cursor: default; }
+
+.ie9-controls { display: flex; gap: 4px; }
+.ie9-controls button { width: 32px; height: 22px; border: 1px solid rgba(0,0,0,0.35); border-radius: 2px; background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(200,220,245,0.9)); font-size: 15px; cursor: pointer; color: #123; line-height: 18px; padding: 0; }
+.ie9-controls button:hover { background: linear-gradient(#fff,#cfe1f7); }
+.ie9-controls .close:hover { background: linear-gradient(#f1707a,#e81123); color:white; border-color:#a80000; }
+
+.ie9-content {
+  padding: 40px;
+  overflow-y: auto;
+  background-image: url("GreenBackground.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  flex-grow: 1; 
+  user-select: text;
+}
+
+.ie9-content .card {
+  flex: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ie9-content .card h2 {
+margin-bottom:0.5rem;
+font-size:1.1rem;
+}
+
+[data-window="progress"] {
+  position: fixed;
+  width: 320px;
+  bottom: 200px;
+  right: 250px;
+  z-index: 11000;
+}
+
+[data-window="progress"].hidden {
+  display: none;
+}
+
+.ie9-content .card-content {
+padding:0;
+}
+
+.ie9-content .card-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ie9-content .card-content::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+}
+
+.ie9-window {
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+[data-window="music"] {
+  position: fixed;
+  height: 120px;
+  width: 300px;
+  bottom: 120px;
+  right: 100px;
+  z-index: 10800;
+  
+
+}
+
+[data-window="music"] .card-content {
+  padding: 0;
+}
+
+[data-window="videos"]{
+
+position:fixed;
+
+width:700px;
+height:450px;
+
+top:120px;
+left:220px;
+
+z-index:10800;
+
+}
+
+.card h2 .window-buttons .btn {
+  width: 32px;
+  height: 22px;
+  border: 1px solid rgba(0,0,0,0.35);
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.9),
+    rgba(200,220,245,0.9)
+  );
+  font-size: 15px;
+  line-height: 18px;
+  padding: 0;
+  cursor: pointer;
+  color: #123;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.card h2 .window-buttons .btn:hover {
+  background: linear-gradient(#fff,#cfe1f7);
+}
+
+.card h2 .window-buttons .btn.close:hover {
+  background: linear-gradient(#f1707a,#e81123);
+  color: white;
+  border-color: #a80000;
+}
+
+.ie9-window .card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.ie9-window .card > h2 {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.1rem;
+  cursor: default;
+}
+
+.ie9-window .card > h2 {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.ie9-window .window-buttons {
+  display: none;
+}
+
+.ie9-window .card-content {
+  padding: 0 0 1.5rem 0;
+}
+
+.slide{
+display:none;
+}
+
+.slide.active{
+display:block;
+}
+
+.ie9-holder{
+width:100%;
+min-height:100%;
+padding:25px;
+border-radius:6px;
+
+background:linear-gradient(
+to bottom,
+rgba(255,255,255,0.35),
+rgba(255,255,255,0.08)
+);
+
+border:1px solid rgba(255,255,255,0.4);
+
+box-shadow:
+inset 0 1px 0 rgba(255,255,255,0.6),
+inset 0 -1px 0 rgba(255,255,255,0.2),
+0 4px 12px rgba(0,0,0,0.4);
+
+backdrop-filter:blur(2px);
+}
+
+.slide-image{
+display:flex;
+justify-content:center;
+align-items:flex-start;
+margin-bottom:5px;
+}
+
+.slide-image img{
+max-width:400px;
+margin-top:-20px;
+}
+
+.slide-text{
+text-align:center;
+}
+
+.ie9-window.minimized {
+  height: 42px;
+  overflow: hidden;
+}
+
+.ie9-window.minimized .ie9-content {
+  display: none;
+}
+
+
+#webs-buddy{
+  position:fixed;
+  width:100px;
+  height:100px;
+  z-index:20000;
+  pointer-events:auto;
+  transition:
+    left 1.2s cubic-bezier(.2,.8,.2,1),
+    top 1.2s cubic-bezier(.2,.8,.2,1),
+    transform 0.2s ease;
+}
+
+#webs-sprite{
+  width:100%;
+  image-rendering:auto;
+  cursor:pointer;
+  user-select:none;
+  transition:transform 0.2s ease;
+}
+
+#webs-buddy:hover #webs-sprite{
+  transform:scale(1.08);
+}
+
+.webs-speaking{
+  animation:websTalk 0.2s infinite alternate;
+}
+
+@keyframes websTalk{
+  from{ transform:translateY(0px); }
+  to{ transform:translateY(-4px); }
+}
+
+
+#halloween-music-player {
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    z-index: 1000;
+}
+
+#halloween-music-button {
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    padding: 8px 14px;
+    color: white;
+    background: #009d2d;
+    border: 2px solid #106501;
+    cursor: pointer;
+}
+
+#halloween-music-button:hover {
+    background: #782020;
+}
+
+
+.spider-web {
+    position: fixed;
+    width: 20%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 15000;
+}
+
+#spider-top {
+    top: 0;
+    right: 0;
+    left: auto;
+    transform: translateY(-100%) scaleX(-1);
+}
+
+#spider-bottom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+#spider-top.drop-in {
+    visibility: visible;
+    animation: spiderTopDrop 0.8s ease-out forwards;
+}
+
+@keyframes spiderTopDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-100%) scaleX(-1);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleX(-1);
+    }
+}
+
+/* Bottom-left animation */
+#spider-bottom.drop-in {
+    visibility: visible;
+    animation: spiderBottomDrop 0.8s ease-out forwards;
+}
+
+@keyframes spiderBottomDrop {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+<div id="halloween-music-player">
+    <button id="halloween-music-button">
+
+    </button>
+
+    <audio id="halloween-audio" loop>
+        <source src="https://files.catbox.moe/2rswe9.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<img src="ornaments.png"
+     id="spider-top"
+     class="spider-web"
+     alt="">
+
+<img src="ornaments.png"
+     id="spider-bottom"
+     class="spider-web"
+     alt="">
+
+
+
+<div id="webs-buddy">
+  <img src="christmaswebs.png" id="webs-sprite" />
+</div>
+
+
+<div class="blinky left-blinky" aria-hidden="true">
+  <img src="59.gif" />
+  <img src="b9829ff44addec09b2931e75db7ab0d5146b962b-gifv.gif" />
+  <img src="l13.gif" />
+  <a href="LainPage.html" class="wii-link"><img src="tumblr_f9b209f4a357002005e77a6f0ae291fc_7ada744a_100.webp" /></a>
+  <img src="tumblr_ee6ae9c2b64d8c85e7cbfa6e03f32b40_f4a2b74f_100.webp" />
+  <a href="WiiMenu.html" class="wii-link"><img src="tumblr_7f64c85b96dcb5affe35dd830a7a54c1_e52c3f01_100.webp" /></a>
+</div>
+<div class="blinky right-blinky" aria-hidden="true">
+  <img src="e61.gif" />
+  <img src="a64.gif" />
+  <img src="tumblr_156d6ba2b04697804fd8f1b8d0b345ce_df5a2a76_400.webp" />
+  <img src="jinkiesblinkies.gif" />
+  <img src="tumblr_b4cf34cf7dc64e50a003f21ba73f5cc6_7cd34368_250.webp" />
+  <img src="22.gif" />
+</div>
+
+<main>
+  <div class="left-column">
+    <div class="desktop-icons">
+      <a href="NoobHome.html" class="desktop-icon"><img src="home.gif" /></a>
+      <a href="Book.html" class="desktop-icon"><img src="book.gif" /></a>
+    </div>
+
+
+  </div>
+
+  <div class="right">
+    <section class="card" data-window="music">
+      <h2>My Go-To Playlist! <span class="window-buttons"><span class="btn minimize">–</span><span class="btn close">×</span></span></h2>
+      <div class="card-content">
+        <iframe src="https://open.spotify.com/embed/playlist/76qptwpeFPYLf39rAnBerm?utm_source=generator" width="300" height="100" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <section class="card hidden" data-window="videos">
+  <h2>
+    Video!!
+    <span class="window-buttons">
+      <span class="btn minimize">–</span>
+      <span class="btn close">×</span>
+    </span>
+  </h2>
+
+  <div class="card-content">
+
+<div class="card-content">
+
+    <iframe
+        width="100%"
+        height="400"
+        src="https://www.youtube.com/embed/UL94Nyl161A"
+        title="YouTube video player"
+        style="margin-top:-50px;"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+  </div>
+</section>
+
+<section class="card hidden" data-window="progress">
+  <h2>Progress.exe
+    <span class="window-buttons">
+      <span class="btn minimize">–</span>
+      <span class="btn close">×</span>
+    </span>
+  </h2>
+
+  <div class="card-content">
+    <p>Nothing currently to work on!</p>
+    <p>(❁´◡`❁)</p>
+	<p></p>
+  </div>
+</section>
+
+</main>
+
+
+<div class="ie9-window" id="ie9-window" role="dialog" aria-label="Internet Explorer 9 Window" tabindex="0">
+  <div class="ie9-header" id="ie9-header">
+    <div class="nav-buttons">
+      <button>←</button>
+      <button>→</button>
+    </div>
+    <div class="address-bar">
+      <input type="text" value="http://nftangledweb.com" readonly />
+    </div>
+    <div class="ie9-controls">
+      <button class="minimize" id="ie9-minimize">–</button>
+      <button class="close" id="ie9-close">×</button>
+    </div>
+  </div>
+
+  <div class="ie9-content">
+
+<div class="ie9-holder">
+
+<section class="card slide">
+<div class="card-content">
+
+<div class="slide-image">
+<img src="Baggy1.png">
+</div>
+
+<div class="slide-text">
+<p><b>WELCOME TO MY TANGLE WEB!</b></p>
+
+<p>
+Hey everyone! Thanks for checking out my website, it really means a lot to me and I'm glad to show it to the world. It's been about 6 or so months now and I'm really happy with the progress that has been made! Please do check out the new book section, it's where I keep the thoughts and art pages now!
+</p>
+
+</div>
+</div>
+</section>
+
+<section class="card slide">
+<div class="card-content">
+
+<div class="slide-image">
+<img src="Baggy2.png">
+</div>
+
+<div class="slide-text">
+
+<p><b>THIS IS WHO I AM!</b></p>
+
+<p>Yes sadly I had to get rid of Amy. May she rest well :(</p>
+
+<p>
+My name is NoobForce, but you all can call me Jacob as well. I'm a Computer Science Coffee Addict who basically needs a cup everyday in order to function properly!!
+</p>
+
+<br>
+
+<p><b>Below is a list of some basic information on me:</b></p>
+
+<p>Nicknames: Noob, Freckles, Your Friendly Neighbourhood Man™</p>
+<p>Vessel's Lifespan: [1/7/2006 - Present]</p>
+
+</div>
+</div>
+</section>
+
+<section class="card slide">
+<div class="card-content">
+
+<div class="slide-image">
+<img src="Baggy3.png">
+</div>
+
+<div class="slide-text">
+
+<p><b>My Hobbies + Likes/Dislikes</b></p>
+
+<p>+ Drawing</p>
+<p>+ Coffee (Whether it be making it or drinking it!)</p>
+<p>+ Playing games</p>
+<p>+ Making this website!</p>
+
+<p>- Stuck-up people (ewww)</p>
+<p>- People who complain a lot</p>
+<p>- idk lol (iykyk)</p>
+
+</div>
+</div>
+</section>
+
+</div>
+</div>
+
+</div>
+<script>
+
+const websBuddy = document.getElementById("webs-buddy");
+const websSprite = document.getElementById("webs-sprite");
+
+const websAudio = new Audio();
+
+let paused = false;
+let currentWindow = 0;
+let talking = false;
+let dialogueTimer;
+
+const jumpTargets = [
+  document.getElementById("ie9-window"),
+  document.querySelector('[data-window="music"]'),
+  document.querySelector('[data-window="progress"]'),
+  document.querySelector('[data-window="videos"]')
+];
+
+function playWebs(mp3){
+
+  websAudio.src = mp3;
+  websAudio.play();
+
+  websSprite.classList.add("webs-speaking");
+
+  websAudio.onended = () => {
+    websSprite.classList.remove("webs-speaking");
+  };
+}
+
+function clearBubble(){
+
+  const oldBubble = document.querySelector(".webs-dialogue");
+
+  if(oldBubble){
+    oldBubble.remove();
+  }
+}
+
+function createBubble(text, buttons = [], autoClose = true){
+
+  clearTimeout(dialogueTimer);
+
+  clearBubble();
+
+  const bubble = document.createElement("div");
+
+  bubble.className = "webs-dialogue";
+
+  bubble.style.position = "absolute";
+  bubble.style.top = "-125px";
+  bubble.style.left = "-20px";
+  bubble.style.width = "280px";
+  bubble.style.padding = "12px";
+  bubble.style.background = "white";
+  bubble.style.border = "3px solid black";
+  bubble.style.borderRadius = "14px";
+  bubble.style.fontFamily = "'VT323', monospace";
+  bubble.style.fontSize = "24px";
+  bubble.style.color = "black";
+  bubble.style.boxShadow = "0 4px 10px rgba(0,0,0,0.35)";
+  bubble.style.zIndex = "999999";
+
+  const textEl = document.createElement("div");
+  textEl.textContent = text;
+
+  bubble.appendChild(textEl);
+
+  if(buttons.length > 0){
+
+    const btnWrap = document.createElement("div");
+
+    btnWrap.style.marginTop = "10px";
+    btnWrap.style.display = "flex";
+    btnWrap.style.flexWrap = "wrap";
+    btnWrap.style.gap = "6px";
+
+    buttons.forEach(btn => {
+
+      const button = document.createElement("button");
+
+      button.textContent = btn.text;
+
+      button.style.fontFamily = "'VT323', monospace";
+      button.style.fontSize = "22px";
+      button.style.cursor = "pointer";
+      button.style.padding = "4px 8px";
+
+      button.onclick = () => {
+
+        clearTimeout(dialogueTimer);
+
+        btn.action();
+      };
+
+      btnWrap.appendChild(button);
+    });
+
+    bubble.appendChild(btnWrap);
+  }
+
+  websBuddy.appendChild(bubble);
+
+  if(autoClose){
+
+    dialogueTimer = setTimeout(() => {
+
+      createBubble("I'll swing by later...", [], false);
+      playWebs("https://files.catbox.moe/cojn6w.mp3");
+
+      setTimeout(() => {
+
+        clearBubble();
+
+        talking = false;
+
+      },5000);
+
+    },10000);
+  }
+}
+
+function moveWebs(){
+
+  if(paused || talking) return;
+
+  const target = jumpTargets[currentWindow];
+
+  if(target && !target.classList.contains("hidden")){
+
+    const rect = target.getBoundingClientRect();
+
+    const x =
+      rect.left +
+      Math.random() * Math.max(50, rect.width - 120);
+
+    const y =
+      rect.top +
+      Math.random() * Math.max(50, rect.height - 120);
+
+    websBuddy.style.left = `${x}px`;
+    websBuddy.style.top = `${y}px`;
+  }
+
+  currentWindow++;
+
+  if(currentWindow >= jumpTargets.length){
+    currentWindow = 0;
+  }
+}
+
+setInterval(moveWebs, 2500);
+
+moveWebs();
+
+websBuddy.addEventListener("mouseenter", () => {
+  paused = true;
+});
+
+websBuddy.addEventListener("mouseleave", () => {
+  paused = false;
+});
+
+function showContinueOptions(){
+
+  createBubble(
+    "Well what can I do ya for?",
+    [
+      {
+        text:"Who are you?",
+        action:whoAreYou
+      },
+      {
+        text:"A Joke!",
+        action:tellJoke
+      }
+    ]
+  );
+
+  playWebs("https://files.catbox.moe/yaot90.mp3");
+}
+
+function whoAreYou(){
+
+  createBubble("WEBS stands for Weblog Engagement Bot System!");
+
+  playWebs("https://files.catbox.moe/4fmeiq.mp3");
+
+  setTimeout(() => {
+
+    createBubble("I'm here for fun!");
+
+    playWebs("https://files.catbox.moe/60sp3e.mp3");
+
+    setTimeout(showContinueOptions,5000);
+
+  },5000);
+}
+
+async function tellJoke() {
+
+  createBubble("A Joke? Sure!");
+  playWebs("https://files.catbox.moe/9dq5y6.mp3");
+
+  setTimeout(async () => {
+    try {
+
+      const res = await fetch("jokes.json");
+      const jokes = await res.json();
+
+      if (!jokes || jokes.length === 0) {
+        createBubble("No jokes in file!");
+        return;
+      }
+
+      const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+
+      if (!randomJoke || !randomJoke.steps) {
+        createBubble("Invalid joke format!");
+        return;
+      }
+
+      playSteps(randomJoke.steps);
+
+    } catch (err) {
+      console.error(err);
+      createBubble("Failed to load JSON file");
+    }
+  }, 1500);
+}
+
+function playSteps(steps, index = 0) {
+
+  // Finished all dialogue
+  if(index >= steps.length){
+
+    showContinueOptions();
+
+    return;
+  }
+
+  const step = steps[index];
+
+  if(step.text && step.text.trim() !== ""){
+
+    createBubble(step.text);
+  }
+
+  if(step.voice){
+
+    playWebs(step.voice);
+  }
+
+  setTimeout(() => {
+
+    playSteps(steps, index + 1);
+
+  }, step.delay);
+}
+
+websBuddy.addEventListener("click", () => {
+
+  clearTimeout(dialogueTimer);
+
+  if(talking) return;
+
+  talking = true;
+
+  createBubble("Merry Christmas to you Wonderful People!");
+
+  playWebs("https://files.catbox.moe/bil06c.mp3");
+
+  setTimeout(() => {
+
+    createBubble(
+      "How are you today?",
+      [
+        {
+          text:"Good",
+          action:() => {
+
+            createBubble("Nice! I hope you continue to have a good day.");
+
+            playWebs("https://files.catbox.moe/d44gnw.mp3");
+
+            setTimeout(showContinueOptions,6000);
+          }
+        },
+        {
+          text:"Bad",
+          action:() => {
+
+            createBubble("Sorry to hear...");
+
+            playWebs("https://files.catbox.moe/ixkixw.mp3");
+
+            setTimeout(showContinueOptions,4000);
+          }
+        }
+      ]
+    );
+
+    playWebs("https://files.catbox.moe/p3rzrr.mp3");
+
+  },7000);
+});
+
+
+
+document.querySelectorAll(".btn.minimize").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".card");
+    if (card) {
+      card.classList.toggle("minimized");
+    }
+  });
+});
+
+document.querySelectorAll(".btn.close").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".card");
+    if (card) {
+      const popup = card.closest(".popup");
+      if (popup) {
+        popup.classList.remove("show");
+      } else {
+        card.classList.add("hidden");
+      }
+    }
+  });
+});
+
+
+function updateVistaClock() {
+    const clock = document.getElementById("vista-clock");
+    if (!clock) return;
+
+    const now = new Date();
+    clock.textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+updateVistaClock();
+setInterval(updateVistaClock, 1000);
+
+function openWindows(ids) {
+    ids.forEach(id => {
+        document.querySelectorAll(`[data-window="${id}"]`).forEach(win => {
+            win.classList.remove("hidden");
+            win.classList.remove("minimized");
+        });
+    });
+    if (ids.includes('about') || ids.includes('why') || ids.includes('productivity') || ids.includes('hobbies')) {
+        const ie9Window = document.getElementById("ie9-window");
+        if (ie9Window.style.display === "none" || ie9Window.style.display === "") {
+            ie9Window.style.display = "flex";
+        }
+    }
+}
+
+(function() {
+ const ie9Window = document.getElementById("ie9-window");
+const header = document.getElementById("ie9-header");
+const content = ie9Window.querySelector(".ie9-content");
+
+let isDragging = false;
+let offsetX = 0;
+let offsetY = 0;
+
+header.addEventListener("mousedown", (e) => {
+
+    const rect = ie9Window.getBoundingClientRect();
+
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+
+    // Freeze the current visual position
+    ie9Window.style.left = rect.left + "px";
+    ie9Window.style.top = rect.top + "px";
+    ie9Window.style.transform = "none";
+    ie9Window.style.position = "fixed";
+
+    isDragging = true;
+    document.body.style.userSelect = "none";
+});
+
+document.addEventListener("mouseup", () => {
+    isDragging = false;
+    document.body.style.userSelect = "";
+});
+
+document.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    let x = e.clientX - offsetX;
+    let y = e.clientY - offsetY;
+
+    const maxX = window.innerWidth - ie9Window.offsetWidth;
+    const maxY = window.innerHeight - ie9Window.offsetHeight - 48;
+    ie9Window.style.left = Math.max(0, Math.min(x, maxX)) + "px";
+    ie9Window.style.top = Math.max(0, Math.min(y, maxY)) + "px";
+});
+
+document.getElementById("ie9-minimize").addEventListener("click", () => {
+    ie9Window.classList.toggle("minimized");
+});
+
+  document.getElementById("ie9-close").addEventListener("click", () => {
+    ie9Window.style.display = "none";
+  });
+})();
+
+
+function makeCardDraggable(card) {
+  if (!card || card.closest(".popup")) return;
+
+  const header = card.querySelector("h2");
+  if (!header) return;
+
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  header.addEventListener("mousedown", (e) => {
+    if (e.target.closest(".btn")) return;
+
+    const rect = card.getBoundingClientRect();
+    card.style.position = "fixed";
+    card.style.zIndex = 12000;
+    card.style.left = rect.left + "px";
+    card.style.top = rect.top + "px";
+    card.style.bottom = "auto";
+    card.style.right = "auto";
+
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+
+    isDragging = true;
+    document.body.style.userSelect = "none";
+  });
+
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+    document.body.style.userSelect = "";
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+
+    let x = e.clientX - offsetX;
+    let y = e.clientY - offsetY;
+
+    const maxX = window.innerWidth - card.offsetWidth;
+    const taskbarHeight = 48;
+    const maxY = window.innerHeight - card.offsetHeight - taskbarHeight;
+
+    card.style.left = Math.max(0, Math.min(x, maxX)) + "px";
+    card.style.top  = Math.max(0, Math.min(y, maxY)) + "px";
+  });
+}
+
+makeCardDraggable(document.querySelector('[data-window="music"]'));
+makeCardDraggable(document.querySelector('[data-window="progress"]'));
+makeCardDraggable(document.querySelector('[data-window="videos"]'));
+
+
+const musicWindow = document.querySelector('[data-window="music"]');
+if (musicWindow) makeCardDraggable(musicWindow);
+
+const slides = document.querySelectorAll(".slide");
+
+let currentSlide = 0;
+
+function showSlide(index){
+
+slides.forEach(slide=>{
+slide.classList.remove("active");
+});
+
+slides[index].classList.add("active");
+
+}
+
+showSlide(currentSlide);
+
+document.querySelector(".nav-buttons button:first-child").addEventListener("click",()=>{
+
+currentSlide--;
+
+if(currentSlide < 0){
+currentSlide = slides.length - 1;
+}
+
+showSlide(currentSlide);
+
+});
+
+document.querySelector(".nav-buttons button:last-child").addEventListener("click",()=>{
+
+currentSlide++;
+
+if(currentSlide >= slides.length){
+currentSlide = 0;
+}
+
+showSlide(currentSlide);
+
+});
+
+
+
+const halloweenAudio = document.getElementById("halloween-audio");
+const halloweenButton = document.getElementById("halloween-music-button");
+
+const topSpider = document.getElementById("spider-top");
+const bottomSpider = document.getElementById("spider-bottom");
+
+let halloweenPlaying = false;
+let spiderTimers = [];
+
+function hideHalloweenSpiders() {
+    topSpider.classList.remove("drop-in");
+    bottomSpider.classList.remove("drop-in");
+}
+
+halloweenButton.textContent = "Click me!";
+
+halloweenButton.addEventListener("click", function() {
+    if (!halloweenPlaying) {
+        halloweenAudio.play().then(function() {
+            halloweenPlaying = true;
+            halloweenButton.textContent = "Song by Frank Sinatra";
+
+            // Cancel any old timers
+            spiderTimers.forEach(clearTimeout);
+            spiderTimers = [];
+
+            // Hide both webs and reset their animations
+            hideHalloweenSpiders();
+
+            // Force the browser to reset the animations
+            void topSpider.offsetWidth;
+            void bottomSpider.offsetWidth;
+
+            // Top-right web appears after 1 second
+            spiderTimers.push(setTimeout(function() {
+                topSpider.classList.add("drop-in");
+            }, 1000));
+
+            // Bottom-left web appears after 2 seconds total
+            spiderTimers.push(setTimeout(function() {
+                bottomSpider.classList.add("drop-in");
+            }, 2000));
+
+        }).catch(function(error) {
+            console.error("Could not play Halloween music:", error);
+        });
+
+    } else {
+        halloweenAudio.pause();
+        halloweenAudio.currentTime = 0;
+        halloweenPlaying = false;
+
+        halloweenButton.textContent = "Click Me!";
+
+        spiderTimers.forEach(clearTimeout);
+        spiderTimers = [];
+
+        hideHalloweenSpiders();
+    }
+});
+
+
+
+</script>
+
+<div class="vista-taskbar" aria-label="Vista Taskbar">
+<div class="vista-start">
+    <a href="index.html">
+        <img src="Start.png" alt="Windows Vista Start" />
+    </a>
+</div>
+    <div class="vista-tasks">
+
+      <div class="task"
+        onclick="openWindows(['about','why','productivity','hobbies'])"
+        onkeydown="if(event.key==='Enter'){openWindows(['about','why','productivity','hobbies']);}"
+        tabindex="0">
+        <img src="internet_explorer_vista-logo.png" alt="Internet Explorer" />
+      </div>
+
+      <div class="task"
+        onclick="openWindows(['music'])"
+        onkeydown="if(event.key==='Enter'){openWindows(['music']);}"
+        tabindex="0">
+        <img src="kh2lss35gvu85bgt8oigfgmgg3-117a72c12388218bddf73c6ccf40bf94(1).png" alt="Music" />
+      </div>
+ 
+
+<div class="task"
+onclick="openWindows(['progress'])"
+tabindex="0">
+  <img src="vista-drive.png" alt="Progress">
+</div>
+
+<div class="task"
+onclick="openWindows(['videos'])"
+tabindex="0">
+
+<img src="video-icon.png" alt="Videos">
+
+</div>
+
+    </div>
+
+    <div class="vista-clock" id="vista-clock" aria-live="polite" aria-atomic="true">
+    </div>
+</div>
+
+
+</script>
+</body>
+</html>
