@@ -1,0 +1,1 @@
+My personal website which I have worked on for almost a year. Please note that the following in this repository only contains the actual HTML, CSS and JavaScript. Hence, there are barely any visuals. If you wish to see the completed website please see: https://noobforce.neocities.org/
